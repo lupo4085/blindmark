@@ -38,7 +38,7 @@ jobs:
           # The graphical app is Windows-only; other platforms ship the command-line tool.
           if [ "${{ runner.os }}" = "Windows" ]; then cp target/release/blindmark.exe dist/; fi
           cp target/release/blindmark-cli${{ matrix.ext }} dist/
-          cp LICENSE-MIT LICENSE-APACHE dist/
+          cp LICENSE dist/
           cp README.md dist/
           if [ "${{ runner.os }}" = "Windows" ]; then
             7z a "blindmark-${{ matrix.name }}.zip" ./dist/*
