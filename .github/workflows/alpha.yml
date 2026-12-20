@@ -26,7 +26,7 @@ jobs:
           mkdir dist
           cp target/release/blindmark.exe dist/
           cp target/release/blindmark-cli.exe dist/
-          cp LICENSE-MIT LICENSE-APACHE README.md dist/
+          cp LICENSE README.md dist/
           7z a "blindmark-windows-x64-alpha.zip" ./dist/*
       - uses: actions/upload-artifact@v4
         with:

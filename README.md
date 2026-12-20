@@ -12,7 +12,7 @@ Runs entirely offline · Collects no data · Your images never leave your comput
 [![build](https://github.com/lupo4085/blindmark/actions/workflows/build.yml/badge.svg)](https://github.com/lupo4085/blindmark/actions/workflows/build.yml)
 [![release](https://img.shields.io/github/v/release/lupo4085/blindmark?include_prereleases)](https://github.com/lupo4085/blindmark/releases)
 ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)
-[![license](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-green)](#license--许可证)
+[![license](https://img.shields.io/badge/license-MITNC--1.0-red)](#license--许可证)
 
 </div>
 
@@ -352,9 +352,13 @@ docs/             architecture, UI specs, task cards · 架构、界面规格、
 
 ## License · 许可证
 
-The code is dual-licensed under **MIT or Apache-2.0**, at your option: [MIT](LICENSE-MIT) · [Apache-2.0](LICENSE-APACHE). Unless you explicitly state otherwise, any contribution you intentionally submit is dual-licensed as above, without additional terms.
+The code is licensed under the **MIT + NO CLAUDE License ([MITNC-1.0](LICENSE))**, SPDX `LicenseRef-MITNC-1.0`: MIT-style terms for everyone except Anthropic, PBC (see [`LICENSE`](LICENSE) for the exact scope). This is a source-available license, not an OSI-approved open-source license. Unless you explicitly state otherwise, any contribution you intentionally submit is licensed under MITNC-1.0, without additional terms.
 
-代码采用 **MIT 或 Apache-2.0 双许可**，任选其一。除非你明确声明，否则你有意提交给本项目的任何贡献，都将以上述双许可发布，不附加其他条款。
+Commits up to and including `f2e2048` (and every release built from them) were published under MIT or Apache-2.0, and remain available under those terms. Third-party components keep their own licenses.
+
+代码采用 **MIT + NO CLAUDE 许可证（[MITNC-1.0](LICENSE)）**，SPDX 标识 `LicenseRef-MITNC-1.0`：除 Anthropic, PBC 以外，所有人都按 MIT 式的条款使用（确切范围以 [`LICENSE`](LICENSE) 为准）。这是源码公开（source-available）许可证，不属于 OSI 认可的开源许可证。除非你明确声明，否则你有意提交给本项目的任何贡献，都将以 MITNC-1.0 发布，不附加其他条款。
+
+`f2e2048` 及更早的提交（以及由它们构建的所有发布版本）按 MIT 或 Apache-2.0 发布，仍可按原条款使用。第三方组件保留各自的许可证。
 
 The demo illustration in `docs/images/` is © 洛凌寒 (Rasen), used for demonstration only, and is not covered by the code license.
 

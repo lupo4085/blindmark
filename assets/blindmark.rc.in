@@ -55,7 +55,7 @@ BEGIN
             VALUE "FileDescription", "blindmark 盲水印"
             VALUE "FileVersion", "@VER@"
             VALUE "InternalName", "blindmark"
-            VALUE "LegalCopyright", "© 2026 Lupo · MIT OR Apache-2.0"
+            VALUE "LegalCopyright", "© 2026 Lupo · MITNC-1.0"
             VALUE "OriginalFilename", "blindmark.exe"
             VALUE "ProductName", "blindmark"
             VALUE "ProductVersion", "@VER@"

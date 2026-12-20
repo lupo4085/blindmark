@@ -22,8 +22,7 @@ const ID_SAVE: u16 = 1503;
 const ID_LINK: u16 = 1504;
 const ID_TABS: u16 = 1505;
 
-const MIT: &str = include_str!("../../LICENSE-MIT");
-const APACHE: &str = include_str!("../../LICENSE-APACHE");
+const MITNC: &str = include_str!("../../LICENSE");
 const THIRD_PARTY: &str = include_str!(concat!(env!("OUT_DIR"), "/third_party.txt"));
 
 pub struct About {
@@ -42,11 +41,10 @@ pub struct License {
 
 fn license_text(i: usize) -> String {
     let head = match i {
-        0 => "blindmark 可以按 MIT 许可证使用（也可以选择 Apache-2.0，见下一个选项卡）。\n\n",
-        1 => "blindmark 可以按 Apache License 2.0 使用（也可以选择 MIT，见上一个选项卡）。\n\n",
+        0 => "blindmark 按 MIT + NO CLAUDE 许可证（MITNC-1.0）使用。\n\n",
         _ => "",
     };
-    crlf(&(head.to_string() + [MIT, APACHE, THIRD_PARTY][i.min(2)]))
+    crlf(&(head.to_string() + [MITNC, THIRD_PARTY][i.min(1)]))
 }
 
 /// Create a captioned popup with the given client size, centred on the owner, and disable the owner.
@@ -109,7 +107,7 @@ pub fn open_about(a: &mut App) {
     let mut y = m + sc(170);
     for (k, v) in [
         ("作者", "Lupo".to_string()),
-        ("许可证", "MIT 或 Apache-2.0（双许可，任选其一）".to_string()),
+        ("许可证", "MITNC-1.0（MIT + NO CLAUDE）".to_string()),
         ("当前密钥", format!("指纹 {key}")),
         ("登记表", reg),
     ] {
@@ -147,7 +145,7 @@ pub fn open_license(a: &mut App, owner: HWND) {
     let h = make_dialog(owner, "许可证", 600, 520);
     let m = sc(12);
     let tabs = create(WC_TABCONTROLW, "", WS_TABSTOP | WS_CLIPSIBLINGS, 0, h, ID_TABS);
-    for (i, t) in ["MIT", "Apache-2.0", "第三方组件"].iter().enumerate() {
+    for (i, t) in ["MITNC-1.0", "第三方组件"].iter().enumerate() {
         let mut s = w(t);
         let mut it: TCITEMW = unsafe { std::mem::zeroed() };
         it.mask = TCIF_TEXT;
@@ -238,7 +236,7 @@ pub unsafe extern "system" fn dialog_proc(h: HWND, msg: u32, wp: WPARAM, lp: LPA
                     }
                     ID_SAVE => {
                         if let Some(cur) = a.license.as_ref().map(|l| l.cur) {
-                            let name = ["LICENSE-MIT.txt", "LICENSE-APACHE.txt", "THIRD-PARTY-LICENSES.txt"][cur.min(2)];
+                            let name = ["LICENSE.txt", "THIRD-PARTY-LICENSES.txt"][cur.min(1)];
                             if let Some(p) = save_file(h, "保存许可证", "文本文件 (*.txt)\0*.txt\0", name, "txt") {
                                 if let Err(e) = std::fs::write(&p, license_text(cur)) {
                                     error(h, &format!("保存失败：{e}"));
